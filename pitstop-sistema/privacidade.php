@@ -1,0 +1,7 @@
+<?php
+declare(strict_types=1);
+require __DIR__ . '/bootstrap.php';
+site_header('Aviso de privacidade | Pitstop Autocenter');
+$wa = preg_replace('/\D+/', '', (string)($config['whatsapp'] ?? '5583988221501'));
+echo '<section class="section"><div class="wrap" style="max-width:800px"><p class="eyebrow">Privacidade</p><h1 style="font-size:2.6rem">Como usamos os dados do pedido de orçamento</h1><p>Ao solicitar um orçamento, a Pitstop Autocenter pede nome, telefone/WhatsApp, e-mail, modelo e ano do veículo, peça ou serviço desejado e observações. Esses dados são usados para identificar o pedido, preparar o orçamento, entrar em contato e manter o histórico de atendimento.</p><p>Os dados ficam disponíveis à equipe autorizada da Pitstop no painel administrativo. O catálogo pode ser consultado sem cadastro; visitas anônimas não são associadas a um cliente. Não use o formulário para enviar informações sensíveis.</p><p>Para solicitar acesso, correção ou exclusão dos dados, entre em contato pelo <a href="https://wa.me/' . e($wa) . '" target="_blank" rel="noopener">WhatsApp da Pitstop</a>. A equipe analisará o pedido e poderá manter informações que ainda sejam necessárias para concluir o atendimento ou cumprir obrigações aplicáveis.</p><p class="muted">A Pitstop deve manter os dados de contato atualizados e proteger o acesso ao painel e à hospedagem.</p><a class="btn dark" href="index.php">Voltar ao site</a></div></section>';
+site_footer();

@@ -1,0 +1,36 @@
+PITSTOP AUTOCENTER — CATÁLOGO, PEDIDOS E ORÇAMENTOS
+
+O QUE ESTA VERSÃO FAZ
+- Deixa o site e as peças cadastradas visíveis sem cadastro obrigatório.
+- Quando o cliente pede orçamento, coleta nome, WhatsApp, e-mail, carro/modelo/ano e o item desejado.
+- Guarda os pedidos e os clientes no banco da hospedagem. No painel, a última atividade significa último pedido ou orçamento, não visita anônima ao site.
+- Permite ao administrador cadastrar, editar e ocultar/remover peças, com especificações, aplicação, anos, marca, preço e quantidade.
+- Permite montar um orçamento usando as peças cadastradas e abrir o WhatsApp do cliente com a mensagem pronta. A equipe confere e toca em Enviar no WhatsApp; o site não envia a mensagem sozinho.
+
+ANTES DE PUBLICAR
+Esta versão precisa de hospedagem que ofereça PHP 8 ou superior, MySQL/MariaDB e certificado HTTPS. Você disse que ainda não sabe qual é sua hospedagem. Pergunte ao suporte: “Meu plano permite PHP 8+, banco MySQL/MariaDB e certificado HTTPS/SSL para um site PHP?” Se a resposta for não, não publique este sistema nesse plano.
+
+PUBLICAÇÃO PELO CPANEL
+1. Faça uma cópia de segurança do conteúdo que já está no site.
+2. No cPanel, abra “Bancos de dados MySQL” (ou “MySQL Database Wizard”). Crie um banco e um usuário; associe o usuário ao banco com todas as permissões.
+3. Envie os arquivos desta pasta para a pasta pública do site (normalmente public_html). Envie também a pasta pitstop-assets inteira. O arquivo .htaccess coloca index.php como página inicial.
+4. Copie config.example.php para um novo arquivo chamado config.php. Edite config.php com o nome do banco, usuário e senha que criou. Troque admin_setup_secret por uma chave longa e aleatória. Não compartilhe esse arquivo nem coloque os dados do banco em mensagens.
+5. Ative o certificado SSL/HTTPS no cPanel. O sistema redireciona para HTTPS porque recebe dados de clientes e senha de administrador.
+6. Abra https://SEU-DOMINIO/setup.php. Digite a chave definida em config.php e crie o e-mail e senha de administrador. Use uma senha única com pelo menos 12 caracteres.
+7. Depois de criar a conta, apague setup.php usando o Gerenciador de Arquivos do cPanel.
+8. Abra https://SEU-DOMINIO/admin.php, entre com o e-mail e a senha e cadastre as peças. O catálogo público só mostra peças cadastradas e marcadas para exibição.
+
+SE NÃO TIVER CPANEL OU NÃO ENCONTRAR O BANCO
+Não envie senhas aqui. Pergunte ao suporte da hospedagem pelo PHP, MySQL/MariaDB e SSL. Quando souber o nome da empresa de hospedagem, podemos adaptar as instruções ao painel dela.
+
+PRIVACIDADE
+O aviso em privacidade.php descreve os dados usados para responder a pedidos de orçamento e permite ao cliente pedir correção ou exclusão pelo WhatsApp. Antes de operar, a Pitstop deve confirmar que esse texto corresponde à sua prática e definir por quanto tempo precisa guardar os registros. O painel permite excluir cadastros de clientes. A ANPD recomenda medidas de segurança também para negócios pequenos.
+
+ESTRUTURA
+- index.php: site público, catálogo e formulário de pedido de orçamento.
+- admin.php: painel privado de estoque, clientes, pedidos e orçamentos.
+- setup.php: criação única do primeiro administrador; apagar depois da instalação.
+- config.example.php: modelo de configuração; copiar para config.php e preencher.
+- bootstrap.php: conexão e proteções comuns do sistema.
+- privacidade.php: aviso de privacidade mostrado ao cliente.
+- pitstop-assets/: fotos e logos usadas no site.
