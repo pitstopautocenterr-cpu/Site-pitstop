@@ -9,7 +9,8 @@ const json = (body, status = 200) =>
 
 const platePattern = /^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$/;
 
-export default async function handler(request) {
+export default {
+  async fetch(request) {
   if (request.method !== "GET") {
     return json({ error: "Método não permitido." }, 405);
   }
@@ -107,4 +108,5 @@ export default async function handler(request) {
   } finally {
     clearTimeout(timeout);
   }
-}
+  },
+};
