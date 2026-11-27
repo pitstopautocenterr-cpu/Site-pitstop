@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#262624">
+<meta name="description" content="Reduza o tamanho de imagens, áudios e vídeos diretamente no seu navegador.">
+<title>Compressor de mídia</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="page">
+<header class="intro">
+<a class="back" href="../index.html">← Voltar ao site da Pitstop</a>
+<p class="eyebrow">Ferramenta gratuita</p>
+<h1>Deixe seus arquivos <span>mais leves.</span></h1>
+<p class="lead">Escolha uma imagem, áudio ou vídeo. A conversão acontece no seu navegador; seus arquivos não são enviados para um servidor.</p>
+</header>
+<section class="panel" aria-labelledby="tool-title">
+<h2 id="tool-title">Comprimir um arquivo</h2>
+<label class="dropzone" id="dropzone" for="file-input">
+<span class="upload-icon" aria-hidden="true">↑</span><strong>Escolha ou arraste um arquivo</strong>
+<span>Imagens, áudios e vídeos comuns</span>
+<input id="file-input" type="file" accept="image/*,audio/*,video/*,.jpg,.jpeg,.png,.webp,.gif,.mp3,.wav,.m4a,.aac,.ogg,.mp4,.mov,.webm">
+</label>
+<p id="file-summary" class="file-summary" hidden></p>
+<div class="settings" id="image-settings" hidden>
+<label for="image-format">Formato da imagem</label>
+<select id="image-format"><option value="image/webp">WebP — geralmente menor</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG — mantém transparência</option></select>
+<label for="image-scale">Tamanho máximo da imagem</label>
+<select id="image-scale"><option value="2400">Até 2400 px</option><option value="1600" selected>Até 1600 px</option><option value="1200">Até 1200 px</option><option value="800">Até 800 px</option></select>
+<label for="image-quality">Qualidade: <span id="quality-value">78%</span></label>
+<input id="image-quality" type="range" min="40" max="95" value="78">
+</div>
+<div class="settings" id="media-settings" hidden>
+<label for="media-quality">Qualidade de áudio e vídeo: <span id="media-quality-value">Média</span></label>
+<input id="media-quality" type="range" min="1" max="3" value="2">
+<p class="hint">Áudios e vídeos serão salvos como WebM. A redução depende do arquivo original e do suporte do navegador.</p>
+</div>
+<button class="primary" id="compress-button" type="button" disabled>Escolha um arquivo</button>
+<div class="progress-wrap" id="progress-wrap" hidden><div class="progress-track"><div id="progress-bar"></div></div><p id="status" role="status" aria-live="polite">Preparando…</p></div>
+<div class="result" id="result" hidden></div>
+<p class="privacy">🔒 O arquivo é processado neste navegador. Ao sair da página, os dados temporários são descartados.</p>
+</section>
+<footer><span>Conversor de mídia · Processamento local no navegador</span><span>Para arquivos grandes, use um computador com memória disponível.</span></footer>
+</main>
+</body>
+</html>
