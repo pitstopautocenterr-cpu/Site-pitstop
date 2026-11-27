@@ -8,6 +8,7 @@ const result=document.querySelector("#result");
 const searchButton=form.querySelector("button[type=submit]");
 const fields={
   plate:document.querySelector("#result-plate"),
+  make:document.querySelector("#result-make"),
   model:document.querySelector("#result-model"),
   year:document.querySelector("#result-year"),
   version:document.querySelector("#result-version"),
@@ -53,7 +54,8 @@ form.addEventListener("submit",async event=>{
     }
 
     fields.plate.textContent=data.placa||plate;
-    fields.model.textContent=[data.marca,data.modelo].filter(Boolean).join(" ");
+    fields.make.textContent=data.marca||"Não informada";
+    fields.model.textContent=data.modelo||"Não informado";
     fields.year.textContent=[data.ano_fabricacao,data.ano_modelo].filter(Boolean).join(" / ")||"Não informado";
     fields.version.textContent=data.versao||"Não informada";
     fields.color.textContent=data.cor||"Não informada";
