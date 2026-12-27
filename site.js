@@ -4,9 +4,9 @@
   const tabs = [...dock.querySelectorAll('[data-dock-tab]')];
   const indicator = dock.querySelector('.bottom-nav__indicator');
   const file = location.pathname.split('/').pop().toLowerCase();
-  const currentRoute = file === 'privacidade.html' ? 'privacidade' : 'inicio';
+  const currentRoute = file === '' || file === 'index.html' ? 'inicio' : '';
   const current = tabs.find(tab => tab.dataset.route === currentRoute) || tabs[0];
-  current.setAttribute('aria-current', 'page');
+  if (currentRoute) current.setAttribute('aria-current', 'page');
 
   const slideTo = tab => {
     indicator.style.setProperty('--dock-x', `${tab.offsetLeft}px`);
