@@ -4,7 +4,7 @@
   const tabs = [...dock.querySelectorAll('[data-dock-tab]')];
   const indicator = dock.querySelector('.bottom-nav__indicator');
   const file = location.pathname.split('/').pop().toLowerCase();
-  const currentRoute = file === 'privacidade.html' ? 'privacidade' : file === 'termos.html' ? 'termos' : 'inicio';
+  const currentRoute = file === 'privacidade.html' ? 'privacidade' : 'inicio';
   const current = tabs.find(tab => tab.dataset.route === currentRoute) || tabs[0];
   current.setAttribute('aria-current', 'page');
 
