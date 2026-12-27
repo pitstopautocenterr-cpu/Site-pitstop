@@ -32,5 +32,6 @@ ESTRUTURA
 - setup.php: criação única do primeiro administrador; apagar depois da instalação.
 - config.example.php: modelo de configuração; copiar para config.php e preencher.
 - bootstrap.php: conexão e proteções comuns do sistema.
-- privacidade.php: aviso de privacidade mostrado ao cliente.
+- privacidade.php: aviso sobre dados enviados pelo formulário de orçamento.
+- termos.php: informações sobre catálogo, estoque, orçamento e atendimento.
 - pitstop-assets/: fotos e logos usadas no site.
