@@ -20,3 +20,11 @@ section{padding:86px 0}.section-head{max-width:690px;margin:0 auto 40px;text-ali
 
 .phone-contact{margin:12px 0 0;font-size:.84rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.hero-photo img,.card:hover,.button:hover{transform:none}}
+
+body{padding-bottom:100px}
+.bottom-nav{--dock-x:0px;--dock-width:0px;position:fixed;z-index:30;left:50%;bottom:14px;transform:translateX(-50%);width:min(640px,calc(100% - 32px));min-height:72px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;padding:6px;border:1px solid rgba(38,38,36,.12);border-radius:24px;background:rgba(248,247,242,.92);backdrop-filter:blur(18px);box-shadow:0 12px 38px rgba(38,38,36,.2)}
+.bottom-nav__indicator{position:absolute;left:0;top:6px;bottom:6px;width:var(--dock-width);transform:translateX(var(--dock-x));border-radius:18px;background:var(--yellow);box-shadow:0 5px 14px rgba(161,145,62,.18);transition:transform .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.bottom-nav__link{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 2px;border-radius:18px;color:var(--dark);font-size:.7rem;font-weight:750;line-height:1.15;text-align:center;text-decoration:none;white-space:nowrap}
+.bottom-nav__link img,.bottom-nav__icon{width:23px;height:23px;object-fit:contain;font-size:19px;line-height:23px}.bottom-nav__link:focus-visible{outline:3px solid #167a5b;outline-offset:2px}.bottom-nav__link[aria-current="page"]{color:#171714}
+.float{bottom:104px}
+@media(max-width:520px){body{padding-bottom:92px}.bottom-nav{bottom:9px;width:calc(100% - 16px);min-height:66px;border-radius:20px}.bottom-nav__indicator{top:5px;bottom:5px;border-radius:15px}.bottom-nav__link{font-size:.62rem;gap:2px}.bottom-nav__link img,.bottom-nav__icon{width:21px;height:21px;font-size:17px;line-height:21px}.float{right:14px;bottom:86px;width:50px;height:50px}}
